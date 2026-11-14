@@ -71,7 +71,12 @@ async def chat( components ):
         if not await _check_invocation_requests(
             components, message_components
         ): break
-        await use_invocables( components, message_components.index__ )
+        # Fail-visible: per-descriptor faults and Provider refusals are
+        # batch-fatal and surface through the error status. Only the
+        # empty "no tools to run" case is recoverable, handled above.
+        await use_invocables(
+            components, message_components.index__,
+            silent_extraction_failure = False )
         await _deactivate_duplicate_invocations( components )
     await _add_conversation_indicator_if_necessary( components )
     await update_and_save_conversations_index( components )

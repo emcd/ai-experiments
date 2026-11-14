@@ -245,8 +245,10 @@ async def on_click_upgrade_conversations( components, event ):
 async def on_click_use_invocables( message_components, event ):
     if message_components.parent__.mutex__.locked( ): return
     from .actions import use_invocables
+    # Fail-visible, for parity with the auto path.
     await use_invocables(
-        message_components.parent__, message_components.index__ )
+        message_components.parent__, message_components.index__,
+        silent_extraction_failure = False )
 
 
 async def on_select_canned_prompt( components, event ):
