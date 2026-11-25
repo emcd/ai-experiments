@@ -284,13 +284,14 @@ class ConverserAttributes( ModelAttributes ):
 
     accepts_supervisor_instructions: bool = False
     format_preferences: _core.ConverserFormatPreferences = (
-        _core.ConverserFormatPreferences( ) )
+        __.dcls.field(
+            default_factory = _core.ConverserFormatPreferences ) )
     modalities: __.cabc.Sequence[ _core.ConverserModalities ] = (
         _core.ConverserModalities.Text, )
     supports_continuous_response: bool = False
     supports_invocations: bool = False
     tokens_limits: _core.ConverserTokensLimits = (
-        _core.ConverserTokensLimits( ) )
+        __.dcls.field( default_factory = _core.ConverserTokensLimits ) )
 
     @classmethod
     def init_args_from_descriptor(

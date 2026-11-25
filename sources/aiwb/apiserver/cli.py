@@ -55,7 +55,7 @@ ApiServerCliCommand: __.typx.TypeAlias = __.typx.Union[
 class CliBase( __.ApplicationCliBase ):
     ''' CLI for execution, inspection, and tests of API server. '''
 
-    api: _server.Control = _server.Control( )
+    api: _server.Control = __.dcls.field( default_factory = _server.Control )
 
     def prepare_invocation_args(
         self,
