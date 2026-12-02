@@ -65,7 +65,8 @@ class ClientDefaults( __.immut.DataclassObject ):
 class ClientAttributes( __.immut.DataclassObject ):
     ''' Common attributes for AI provider clients. '''
 
-    defaults: ClientDefaults = ClientDefaults( )
+    defaults: ClientDefaults = __.dcls.field(
+        default_factory = ClientDefaults )
 
     @classmethod
     def from_descriptor(

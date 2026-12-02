@@ -55,7 +55,7 @@ GuiCliCommand: __.typx.TypeAlias = __.typx.Union[
 class Cli( __.ApiServerCliBase ):
     ''' Configuration and execution of GUI application. '''
 
-    gui: _server.Control = _server.Control( )
+    gui: _server.Control = __.dcls.field( default_factory = _server.Control )
     command: GuiCliCommand
 
     async def __call__( self ):
