@@ -52,8 +52,8 @@ def derive_vectorstores_location( auxdata: __.Globals, url: str ) -> __.Path:
             return __.Path( parts.path.format(
                 application_name = auxdata.application.name,
                 custom_data = auxdata.provide_data_location( ),
-                user_data = auxdata.directories.user_data_path ),
-                user_home = __.Path.home( ) ) / 'vectorstores'
+                user_data = auxdata.directories.user_data_path,
+                user_home = __.Path.home( ) ) ) / 'vectorstores'
         case _: raise NotImplementedError
 
 
