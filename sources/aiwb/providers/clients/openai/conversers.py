@@ -735,7 +735,7 @@ async def _process_iterative_response_v0( model, response, reactors ):
             try:
                 _process_iterative_response_element_v0(
                     model, indices, element, reactors )
-            except Exception:  # noqa: PERF203
+            except Exception:
                 for reference in indices.references.values( ):
                     reactors.deallocator( reference )
                 raise
