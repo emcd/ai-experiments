@@ -13,6 +13,9 @@ hatch run aiwb
 
 # Installation
 
+The application requires Python 3.12 or later. Install Python 3.12 for
+the default Hatch environment.
+
 ## Initial Installation
 
 Currently, there is no installable package. But, the application can be setup
@@ -37,6 +40,8 @@ steps:
    ```
    git pull
    ```
+1. If upgrading from Python 3.10 or 3.11, make Python 3.12 available to Hatch
+   before recreating the virtual environments.
 1. Remove possibly-stale virtual environments:
    ```
    hatch env prune
