@@ -29,7 +29,7 @@ FILE_SIZE_MAXIMUM = 40000
 
 async def analyze(
     context: __.Context, arguments: __.Arguments
-) -> __.cabc.Sequence:
+) -> __.cabc.Sequence[ __.typx.Any ]:
     ''' Reads URL or filesystem path and analyzes contents with an AI agent.
 
         AI agent analyzes contents according to instructions and returns

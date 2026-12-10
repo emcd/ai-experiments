@@ -30,7 +30,7 @@ DICE_SIDES_MINIMUM = 4
 
 async def roll_dice(
     context: __.Context, arguments: __.Arguments
-) -> __.cabc.Sequence:
+) -> __.cabc.Sequence[ __.cabc.Mapping[ str, int ] ]:
     ''' Returns results of rolls for each named dice specification. '''
     return tuple(
         { spec[ 'name' ]: _roll_dice( spec[ 'dice' ] ) }

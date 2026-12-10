@@ -168,7 +168,7 @@ async def acquire_content( accessor: __.FileAccessor ) -> tuple[ str, int ]:
 
 async def update_content(
     accessor: __.FileAccessor, content: str
-) -> __.cabc.Mapping:
+) -> __.cabc.Mapping[ str, __.typx.Any ]:
     ''' Updates file with modified content. '''
     presenter = __.text_file_presenter_from_accessor( accessor = accessor )
     result = await presenter.update_content(
@@ -183,7 +183,7 @@ async def update_content(
 
 async def write_pieces(  # noqa: PLR0911
     context: __.Context, arguments: __.Arguments
-) -> __.cabc.Mapping:
+) -> __.cabc.Mapping[ str, __.typx.Any ]:
     ''' Modifies file at URL or filesystem path with partial content updates.
 
         Operations can insert, delete, or replace content at specific line
