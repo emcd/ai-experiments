@@ -35,10 +35,11 @@
     * Prefer margins over padding for greater control. '''
 
 
-from types import SimpleNamespace # TODO: Immutable.
+# ruff: noqa: F401
+
 
 from panel.layout import Card, Column, HSpacer, Row
-from panel.pane import JSON, Markdown
+from panel.pane import Markdown
 from panel.widgets import (
     Button,
     Checkbox,
@@ -55,63 +56,23 @@ from panel.widgets import (
 from .classes import (
     AdaptiveTextArea,
     CompactSelector,
-    ConversationMessage,
     EventsInterceptor,
     MenuObjects,
 )
 
-
-sizes = SimpleNamespace(
-    action_button_height = 40,
-    action_button_width = 120,
-    element_margin = 2,
-    icon_button_height = 40, # distortion if smaller, Bokeh/Panel limitation
-    icon_size = '1em',
-    message_width_max = 640,
-    message_width_min = 480,
-    sidebar_width_max = 336,
-    standard_margin = 5,
+from ._layout_shared import (
+    _action_button_attributes,
+    _icon_button_attributes,
+    _message_column_width_attributes,
+    _message_header_attributes,
+    sizes,
 )
-sizes.icon_button_width = sizes.icon_button_height
-sizes.actions_height = sizes.icon_button_height + 2 * sizes.element_margin
-sizes.actions_width = (
-      1 * sizes.icon_button_width
-    + 2 * sizes.element_margin
-    + 10 # border widths + extra fudge
-)
-sizes.prompt_width = sizes.message_width_max # - 2 * sizes.standard_margin
-
-
-_css_code_overflow = '''
-div[class="codehilite"] {
-    overflow-x: auto;
-}
-'''
-
-
-_action_button_attributes = dict(
-    button_style = 'solid', # button_type = 'light',
-    height = sizes.action_button_height, height_policy = 'fixed',
-    width = sizes.action_button_width, width_policy = 'fixed',
-)
-
-_icon_button_attributes = dict(
-    align = 'center',
-    button_style = 'outline', button_type = 'light',
-    height = sizes.icon_button_height, width = sizes.icon_button_width,
-    height_policy = 'fixed', width_policy = 'fixed',
-    margin = sizes.element_margin,
-)
-
-_message_column_width_attributes = dict(
-    max_width = sizes.message_width_max, min_width = sizes.message_width_min,
-    width = sizes.message_width_max,
-)
-
-_message_header_attributes = dict(
-    height_policy = 'auto', width_policy = 'max',
-    margin = sizes.standard_margin,
-    max_width = sizes.actions_width, width = sizes.actions_width,
+from ._message_layouts import (
+    conversation_message_common_layout,
+    invocation_message_layout,
+    json_conversation_message_layout,
+    plain_conversation_message_layout,
+    rich_conversation_message_layout,
 )
 
 
@@ -904,260 +865,3 @@ conversation_indicator_layout = {
         event_functions = dict( on_click = 'on_click_delete_conversation' ),
     ),
 }
-
-conversation_message_common_layout = {
-    'row_canister': dict(
-        component_class = Row,
-        component_arguments = dict(
-            height_policy = 'auto', width_policy = 'max',
-        ),
-        contains = [
-            'spacer_left',
-            'row_header',
-            'rehtml_message',
-            'spacer_right',
-        ],
-    ),
-    'spacer_left': dict( component_class = HSpacer ),
-    'row_header': dict(
-        component_class = Row,
-        component_arguments = dict( **_message_header_attributes ),
-        contains = [ 'toggle_active', ],
-    ),
-    'toggle_active': dict(
-        component_class = Toggle,
-        component_arguments = dict(
-            value = False, **_icon_button_attributes,
-        ),
-        event_functions = dict( value = 'on_toggle_message_active' ),
-    ),
-    'rehtml_message': dict(
-        component_class = ConversationMessage,
-        contains = [ 'row_content' ],
-        component_arguments = dict(
-            height_policy = 'auto', width_policy = 'max',
-            margin = 0,
-            **_message_column_width_attributes,
-        ),
-    ),
-    'row_content': dict(
-        component_class = Row,
-        component_arguments = dict(
-            height_policy = 'auto', width_policy = 'max',
-        ),
-        # TODO: Replace 'text_message' with 'pane_content'.
-        contains = [ 'text_message', 'column_edit', 'row_actions' ],
-    ),
-    'column_edit': dict(
-        component_class = Column,
-        component_arguments = dict(
-            height_policy = 'auto', width_policy = 'max',
-            visible = False,
-        ),
-        contains = [
-            'text_message_edit',
-            'row_edit_actions',
-        ],
-    ),
-    'text_message_edit': dict(
-        component_class = AdaptiveTextArea,
-        component_arguments = dict(
-            height_policy = 'auto', width_policy = 'max',
-            max_height = 240,
-            margin = sizes.standard_margin,
-            submission_behavior = 'slack-alt',
-            **_message_column_width_attributes,
-        ),
-        event_functions = dict(
-            content_update_event = 'on_change_message_edit',
-            submission_event = 'on_submit_message_edit',
-        ),
-    ),
-    'row_edit_actions': dict(
-        component_class = Row,
-        contains = [
-            'button_edit_submit',
-            'button_edit_cancel',
-        ],
-    ),
-    'button_edit_submit': dict(
-        component_class = Button,
-        component_arguments = dict(
-            name = 'Submit',
-            button_type = 'primary',
-            **_action_button_attributes,
-        ),
-        event_functions = dict( on_click = 'on_click_message_edit_submit' ),
-    ),
-    'button_edit_cancel': dict(
-        component_class = Button,
-        component_arguments = dict(
-            name = 'Cancel',
-            button_type = 'default',
-            **_action_button_attributes,
-        ),
-        event_functions = dict( on_click = 'on_click_message_edit_cancel' ),
-    ),
-    'row_actions': dict(
-        component_class = Row,
-        component_arguments = dict(
-            styles = {
-                # TODO: Use theme colors.
-                'background-color': '#e8e8e8',
-                'border-radius': '5%',
-                'box-shadow': '-2px 2px 3px rgba(0, 0, 0, 0.2)',
-                'padding': f"{sizes.element_margin}px",
-                'position': 'absolute',
-                'right': f"{sizes.standard_margin}px",
-                'top': f"{sizes.standard_margin}px",
-                'z-order': '5',
-            },
-            visible = False,
-        ),
-        contains = [
-            'toggle_pinned',
-            # TODO: Vertical separator.
-            'toggle_details',
-            'button_copy',
-            'button_delete',
-            'button_edit',
-            'button_fork',
-            'button_invoke',
-            'button_regenerate',
-        ],
-    ),
-    'toggle_pinned': dict(
-        component_class = Toggle,
-        component_arguments = dict(
-            #name = '📌',
-            icon = 'pin', # TODO: Alternate with 'pinned'.
-            value = False,
-            **_icon_button_attributes,
-        ),
-        event_functions = dict( value = 'on_toggle_message_pinned' ),
-    ),
-    'toggle_details': dict(
-        component_class = Toggle,
-        component_arguments = dict(
-            icon = 'eye',
-            value = False,
-            visible = False,
-            **_icon_button_attributes,
-        ),
-        event_functions = dict( value = 'on_toggle_invocation_details' ),
-    ),
-    'button_copy': dict(
-        component_class = Button,
-        component_arguments = dict(
-            icon = 'copy',
-            **_icon_button_attributes,
-        ),
-        event_functions = dict( on_click = 'on_click_copy_message' ),
-    ),
-    'button_delete': dict(
-        component_class = Button,
-        component_arguments = dict(
-            icon = 'trash',
-            visible = False,
-            **_icon_button_attributes,
-        ),
-    ),
-    'button_edit': dict(
-        component_class = Button,
-        component_arguments = dict(
-            icon = 'edit',
-            visible = False,
-            **_icon_button_attributes,
-        ),
-        event_functions = dict( on_click = 'on_click_message_edit' ),
-    ),
-    'button_fork': dict(
-        component_class = Button,
-        component_arguments = dict(
-            icon = 'git-fork',
-            visible = False,
-            **_icon_button_attributes,
-        ),
-        event_functions = dict( on_click = 'on_click_fork_conversation' ),
-    ),
-    'button_invoke': dict(
-        component_class = Button,
-        component_arguments = dict(
-            icon = 'function',
-            visible = False,
-            **_icon_button_attributes,
-        ),
-        event_functions = dict( on_click = 'on_click_use_invocables' ),
-    ),
-    'button_regenerate': dict(
-        component_class = Button,
-        component_arguments = dict(
-            icon = 'reload',
-            visible = False,
-            **_icon_button_attributes,
-        ),
-    ),
-    'spacer_right': dict( component_class = HSpacer ),
-}
-
-json_conversation_message_layout = conversation_message_common_layout.copy( )
-json_conversation_message_layout.update( {
-    'text_message': dict(
-        component_class = JSON,
-        component_arguments = dict(
-            depth = 0, theme = 'light',
-            height_policy = 'auto', width_policy = 'max',
-            margin = sizes.standard_margin,
-            styles = { 'overflow': 'auto' },
-            **_message_column_width_attributes,
-        ),
-    ),
-} )
-
-plain_conversation_message_layout = conversation_message_common_layout.copy( )
-plain_conversation_message_layout.update( {
-    'text_message': dict(
-        component_class = StaticText,
-        component_arguments = dict(
-            height_policy = 'auto', width_policy = 'max',
-            margin = sizes.standard_margin,
-            styles = { 'overflow': 'auto' },
-            **_message_column_width_attributes,
-        ),
-    ),
-} )
-
-rich_conversation_message_layout = conversation_message_common_layout.copy( )
-rich_conversation_message_layout.update( {
-    'text_message': dict(
-        component_class = Markdown,
-        component_arguments = dict(
-            height_policy = 'auto', width_policy = 'max',
-            margin = sizes.standard_margin,
-            styles = { 'overflow': 'auto' },
-            stylesheets = [ _css_code_overflow ],
-            **_message_column_width_attributes,
-        ),
-    ),
-} )
-
-# Per OpenSpec define-invocation-data-contract (GUI Display Projection
-# Boundary, scenarios "Default user display shows normalized fields only"
-# and "Debug affordance exposes raw envelope on demand"): invocation
-# canisters default to a markdown render of the normalized projection
-# `(name, arguments, correlation_id, processor)`. The per-message
-# `toggle_details` affordance on the `row_actions` bar surfaces the raw
-# provider envelope on explicit opt-in; default state is off.
-invocation_message_layout = conversation_message_common_layout.copy( )
-invocation_message_layout.update( {
-    'text_message': dict(
-        component_class = Markdown,
-        component_arguments = dict(
-            height_policy = 'auto', width_policy = 'max',
-            margin = sizes.standard_margin,
-            styles = { 'overflow': 'auto' },
-            stylesheets = [ _css_code_overflow ],
-            **_message_column_width_attributes,
-        ),
-    ),
-} )
