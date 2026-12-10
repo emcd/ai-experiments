@@ -15,13 +15,14 @@ trim_trailing_whitespace = true
 [*.md]
 max_line_length = 79
 
-[*.py]
+[*.{py,py.jinja}]
 max_line_length = 79
 
-[*.rst]
+[*.{rst,rst.jinja}]
+indent_size = 2
 max_line_length = 79
 
-[*.toml]
+[*.{toml,toml.jinja}]
 indent_size = 2
 
 [*.yaml]

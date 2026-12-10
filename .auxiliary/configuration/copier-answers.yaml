@@ -1,0 +1,21 @@
+# Changes here will be overwritten by Copier
+_commit: v1.64.0
+_src_path: gh:emcd/python-project-common
+author_email: emcd@users.noreply.github.com
+author_name: Eric McDonald
+description: Workbench for interacting with multiple AI models in various modalities.
+development_status: 3 - Alpha
+distribution_name: aiwb
+enable_property_tests: false
+enable_publication: false
+enable_rust_extension: false
+gh_owner: emcd
+include_data_resources: true
+inject_foundations: false
+package_name: aiwb
+project_name: ai-experiments
+python_version_min: '3.12'
+python_versions:
+- '3.12'
+- '3.13'
+year_of_origin: 2023

@@ -1,0 +1,48 @@
+name: qa
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  initialize:
+    uses: ./.github/workflows/core--initializer.yaml
+
+  lint-and-build:
+    needs: [initialize]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: emcd/python-project-common/.github/actions/python-hatch@2da4897cf56a571c191bc3642ab042622bea8628 # v1.64.0
+        with:
+          python-version: '${{ fromJSON(needs.initialize.outputs.python-versions)[0] }}'
+      - name: Check source
+        run: |
+          hatch --env develop run linters
+          hatch --env develop run pyright
+      - name: Validate documentation and packaging
+        run: |
+          hatch --env develop run docsgen
+          hatch --env develop run packagers
+
+  test:
+    needs: [initialize]
+    strategy:
+      matrix:
+        platform: ${{ fromJSON(needs.initialize.outputs.platforms) }}
+        python-version: ${{ fromJSON(needs.initialize.outputs.python-versions) }}
+        exclude: ${{ fromJSON(needs.initialize.outputs.matrix-exclusions) }}
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: emcd/python-project-common/.github/actions/python-hatch@2da4897cf56a571c191bc3642ab042622bea8628 # v1.64.0
+        with:
+          python-version: '${{ matrix.python-version }}'
+      - name: Run tests with coverage
+        env:
+          HATCH_QA_ENV: 'qa.${{ fromJSON(needs.initialize.outputs.python-descriptors)[matrix.python-version].hatch }}'
+        run: hatch --env "$HATCH_QA_ENV" run testers-no-reports
+        shell: bash
