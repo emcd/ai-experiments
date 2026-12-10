@@ -23,7 +23,6 @@
 
 from . import __
 
-
 FILE_SIZE_MAXIMUM = 40000
 
 
@@ -56,7 +55,11 @@ def _access_tokens_limit( context ):
 
 async def _analyze_file( context, path, control = None ):
     from ....messages import (
-        AssistantCanister, Canister, SupervisorCanister, UserCanister )
+        AssistantCanister,
+        Canister,
+        SupervisorCanister,
+        UserCanister,
+    )
     from ....providers import conversation_reactors_minimal
     auxdata = context.auxdata
     controls = context.controls
@@ -108,6 +111,7 @@ async def _count_tokens( context, content ):
 # TODO: Process bytes buffer.
 def _determine_chunk_reader( path, mime_type = None ):
     from magic import from_file
+
     # TODO? Consider encoding.
     if not mime_type: mime_type = from_file( path, mime = True )
     # TODO: Smarter reading of code chunks.
@@ -156,7 +160,8 @@ async def _discriminate_dirents( context, dirents, control = None ):
 
 async def _list_directory( context, path, control = None ):
     # TODO: Configurable filter behavior.
-    from os import walk # TODO: Python 3.12: Use 'Pathlib.walk'.
+    from os import walk  # TODO: Python 3.12: Use 'Pathlib.walk'.
+
     from gitignorefile import Cache
     from magic import from_file
     dirents = [ ]
@@ -255,6 +260,7 @@ async def _read_chunks_naively( context, path ):
 
 async def _read_http_core( context, url ):
     from tempfile import NamedTemporaryFile
+
     # TODO: Write to conversation cache with file name.
     # TODO? Pass stream to reader function rather than re-open tempfile.
     accessor = __.file_adapter_from_url( url )

@@ -24,5 +24,5 @@
 
 
 from ..__ import *
-from ..exceptions import *
 from ..clicore import Globals
+from ..exceptions import *
