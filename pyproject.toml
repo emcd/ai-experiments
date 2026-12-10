@@ -121,12 +121,15 @@ only-include = [ 'sources/aiwb', 'data' ]
 python = '3.12'
 [tool.hatch.envs.develop]
 description = ''' Development environment. '''
+builder = true
 dependencies = [
   'coverage[toml]',
+  'myst-parser',
   'pre-commit',
   'pyright',
   'pytest',
   'ruff',
+  'sphinx',
 
   'types-aiofiles',
   'types-jsonschema',
@@ -139,6 +142,9 @@ dependencies = [
   'langchain-openai', # Embeddings, for now.
 ]
 [tool.hatch.envs.develop.scripts]
+docsgen = [
+  'sphinx-build -W -b html -d .auxiliary/caches/sphinx documentation .auxiliary/artifacts/sphinx-html',
+]
 linters = [
   'ruff check --quiet sources documentation tests',
   # TODO: Pyright
@@ -149,17 +155,18 @@ packagers = [
 ]
 testers = [
   'coverage erase',
-  'coverage run',
+  'testers-no-reports',
   'coverage combine',
   'coverage report --skip-covered',
   'coverage html',
   'coverage xml',
 ]
+testers-no-reports = [ 'coverage run' ]
 make-all = [
   'linters',
   'testers',
   'packagers',
-#  'docsgen',
+  'docsgen',
 ]
 [tool.hatch.envs.qa]
 description = ''' Quality assurance environment. '''
