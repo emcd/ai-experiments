@@ -178,6 +178,6 @@ def _deserialize_definition_data( data: str, store: 'Store' ) -> 'Definition':
     return Definition.instantiate_descriptor( store, loads( data ) )
 
 
-def _report_template_error( context, exc ):
-    ic( context )
-    ic( __.exception_to_str( exc ) )
+def _report_template_error( _context, exc ):
+    __.acquire_scribe( __name__ ).error(
+        "Could not render the prompt template.", exc_info = exc )

@@ -25,14 +25,6 @@ from . import __
 from . import state as _state
 
 
-class _IcecreamConfigureArguments( __.typx.TypedDict, total = False ):
-    ''' Nominative arguments for Icecream output configuration. '''
-
-    argToStringFunction: __.cabc.Callable[ [ __.typx.Any ], str ]
-    includeContext: bool
-    prefix: str
-
-
 async def prepare(
     exits: __.ctxl.AsyncExitStack,
     configedits: __.appcore.dictedits.Edits = ( ),
@@ -64,31 +56,9 @@ async def prepare(
         distribution = auxdata_base.distribution,
         exits = auxdata_base.exits,
         notifications = notifications )
-    _prepare_scribe_icecream( inscription )
+    __.configure_traces( inscription )
     _inscribe_preparation_report( auxdata )
     return auxdata
-
-
-def _prepare_scribe_icecream(
-    control: __.Absential[ __.appcore.InscriptionControl ]
-):
-    ''' Prepares Icecream debug printing. '''
-    if __.is_absent( control ):
-        control = __.appcore.InscriptionControl( )
-    from icecream import ic, install
-    nomargs: _IcecreamConfigureArguments = {
-        'includeContext': True, 'prefix': 'DEBUG    ' }
-    match control.mode:
-        case __.appcore.ScribePresentations.Null:
-            ic.configureOutput( **nomargs )
-            ic.disable( )
-        case __.appcore.ScribePresentations.Plain:
-            ic.configureOutput( **nomargs )
-        case __.appcore.ScribePresentations.Rich:
-            from rich.pretty import pretty_repr
-            nomargs[ 'argToStringFunction' ] = pretty_repr
-            ic.configureOutput( **nomargs )
-    install( )
 
 
 def _inscribe_preparation_report( auxdata: _state.Globals ):

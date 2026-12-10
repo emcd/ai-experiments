@@ -25,3 +25,4 @@ from .asyncfn import *
 from .imports import *
 from .nomina import *
 from .notifications import Queue as NotificationsQueue
+from .traces import configure_traces as configure_traces, trace as trace

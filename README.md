@@ -124,3 +124,7 @@ correct set of Python packages:
 ```
 hatch --env develop shell
 ```
+
+Debug traces are off by default. To enable Workbench traces, set
+`AIWB_TRACE_LEVELS=0` before launching the application. This is separate
+from the ordinary log level.

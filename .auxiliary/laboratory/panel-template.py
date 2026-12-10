@@ -53,7 +53,7 @@ def prepare_gui( configuration, directories ):
 
 
 def prepare_inscribers( configuration, directories ):
-    from icecream import install
+    from ictr import install
     install( )
 
 

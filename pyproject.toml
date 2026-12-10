@@ -14,13 +14,13 @@ dependencies = [
   'accretive~=4.1',
   'aiofiles',
   'chardet',
-  'emcd-appcore~=1.4',
+  'emcd-appcore~=1.8',
   'exceptiongroup', # TODO: Python 3.11: Remove.
   'fastapi[standard]',
   'frigid~=4.1',
   'gitignorefile',
   'httpx',
-  'icecream',
+  'ictr~=1.0a2',
   'importlib-resources', # TODO: Python 3.12: Remove.
   'jsonschema',
   'mako', # TODO? Replace with Jinja2.
@@ -206,7 +206,6 @@ python_functions = [ 'test_[0-9][0-9][0-9]_*' ]
 cache_dir = '.auxiliary/caches/pytest'
 
 [tool.ruff]
-builtins = [ 'ic', 'ictr' ]
 cache-dir = '.auxiliary/caches/ruff'
 extend-exclude = [
   'sources/scrapy-projects',

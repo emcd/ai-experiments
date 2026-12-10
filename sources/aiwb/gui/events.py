@@ -222,7 +222,8 @@ async def on_click_title_regenerate( indicator_components, event ):
     descriptor = conversations.descriptors__[ indicator_components.identity__ ]
     try: title, labels = await generate_conversation_title( descriptor.gui )
     except Exception as exc:
-        ic( __.exception_to_str( exc ) )
+        __.acquire_scribe( __name__ ).error(
+            "Could not regenerate the conversation title.", exc_info = exc )
         return
     assign_text_component_value( indicator_components.text_title, title )
     descriptor.title = title

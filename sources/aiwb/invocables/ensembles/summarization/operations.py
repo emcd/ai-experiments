@@ -116,7 +116,7 @@ def _determine_chunk_reader( path, mime_type = None ):
     # TODO: Smarter reading of HTML and Markdown chunks.
     elif mime_type.startswith( 'text/' ): reader = _read_chunks_naively
     else: reader = _read_chunks_destructured
-    ic( path, mime_type )
+    __.trace( __name__, 'Selected chunk reader.', path, mime_type )
     return reader, mime_type
 
 
@@ -148,7 +148,8 @@ async def _discriminate_dirents( context, dirents, control = None ):
             model, messages, { }, controls, conversation_reactors_minimal )
         #ic( ai_canister[ 0 ].data )
         result = conversers.deserialize_data( model, ai_canister[ 0 ].data )
-        ic( result[ 'blacklist' ] )
+        __.trace(
+            __name__, 'Excluded directory entries.', result[ 'blacklist' ] )
         complete_result.extend( result[ 'whitelist' ] )
     return complete_result
 
@@ -217,7 +218,8 @@ async def _read_chunks_destructured( context, path ):
     for element in partition( filename = str( path ) ):
         tokens_count = await _count_tokens( context, element )
         if tokens_max < tokens_total + tokens_count:
-            ic( path, hint, tokens_total )
+            __.trace(
+                __name__, 'Read document chunk.', path, hint, tokens_total )
             yield dict( content = blocks, hint = hint )
             tokens_total = 0
             blocks.clear( )
@@ -225,7 +227,7 @@ async def _read_chunks_destructured( context, path ):
         blocks.append( dict(
             species = type( element ).__name__, entity = str( element ) ) )
         tokens_total += tokens_count
-    ic( path, hint, tokens_total )
+    __.trace( __name__, 'Read document chunk.', path, hint, tokens_total )
     yield dict( content = blocks, hint = 'last chunk' )
 
 
@@ -239,14 +241,15 @@ async def _read_chunks_naively( context, path ):
         for line_number, line in enumerate( file, start = 1 ):
             tokens_count = await _count_tokens( context, line )
             if tokens_max < tokens_total + tokens_count:
-                ic( path, hint, tokens_total )
+                __.trace(
+                    __name__, 'Read text chunk.', path, hint, tokens_total )
                 yield dict( content = ''.join( lines ), hint = hint )
                 tokens_total = 0
                 lines.clear( )
                 hint = 'inner chunk'
             lines.append( line )
             tokens_total += tokens_count
-    ic( path, hint, tokens_total )
+    __.trace( __name__, 'Read text chunk.', path, hint, tokens_total )
     yield dict( content = ''.join( lines ), hint = 'last chunk' )
 
 

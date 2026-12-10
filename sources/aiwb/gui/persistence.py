@@ -109,18 +109,21 @@ async def remove_orphans( components ):  # noqa: PLR0915
         await __.asyncf.gather_async( *collectors ) ) )
     extant_ids_prefixes = frozenset(
         identity[ : 4 ] for identity in extant_ids )
-    ic( len( extant_ids_prefixes ) )
+    __.trace(
+        __name__, 'Existing content prefixes.', len( extant_ids_prefixes ) )
     contents_location = auxdata.provide_state_location( 'contents' )
     actual_ids_prefixes = frozenset(
         location.stem for location in contents_location.iterdir( )
         if location.is_dir( ) and not location.stem.startswith( '.' ) )
-    ic( len( actual_ids_prefixes ) )
+    __.trace(
+        __name__, 'Referenced content prefixes.', len( actual_ids_prefixes ) )
     orphan_ids_prefixes = actual_ids_prefixes - extant_ids_prefixes
-    ic( len( orphan_ids_prefixes ) )
+    __.trace(
+        __name__, 'Orphaned content prefixes.', len( orphan_ids_prefixes ) )
     assert not orphan_ids_prefixes & extant_ids_prefixes # noqa: S101
     for id_prefix in orphan_ids_prefixes:
         location = contents_location / id_prefix
-        ic( location )
+        __.trace( __name__, 'Removing orphaned content prefix.', location )
         try: rmtree( location )
         except Exception: continue # noqa: S112
     actual_ids = frozenset(
@@ -129,14 +132,14 @@ async def remove_orphans( components ):  # noqa: PLR0915
         for location in ( contents_location / id_prefix ).iterdir( )
         if ( contents_location / id_prefix ).is_dir( )
         and location.is_dir( ) and not location.stem.startswith( '.' ) )
-    ic( len( extant_ids ) )
-    ic( len( actual_ids ) )
+    __.trace( __name__, 'Existing content IDs.', len( extant_ids ) )
+    __.trace( __name__, 'Referenced content IDs.', len( actual_ids ) )
     orphan_ids = actual_ids - extant_ids
-    ic( len( orphan_ids ) )
+    __.trace( __name__, 'Orphaned content IDs.', len( orphan_ids ) )
     assert not orphan_ids & extant_ids # noqa: S101
     for identity in orphan_ids:
         location = contents_location / identity[ : 4 ] / identity
-        ic( location )
+        __.trace( __name__, 'Removing orphaned content.', location )
         try: rmtree( location )
         except Exception: continue # noqa: S112
 
@@ -293,7 +296,7 @@ async def upgrade_conversation( components, identity ):
     file = conversations_location / f"{identity}.json"
     # Conversation may have disappeared for some reason.
     if not file.exists( ): return
-    ic( file )
+    __.trace( __name__, 'Upgrading conversation file.', file )
     async with open_( file ) as stream:
         try: state = loads( await stream.read( ) )
         except JSONDecodeError as exception:

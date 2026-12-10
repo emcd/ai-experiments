@@ -134,7 +134,6 @@ class UpdatesDeduplicator(
         from asyncio import sleep
         while mutex.locked( ): await sleep( 0.001 ) # TODO? Timeout.
         async with mutex:
-            ic( f"Commencement of immediate update {updater}." )
             scribe.debug( f"Commencement of immediate update {updater}." )
             async with self.master_mutex:
                 self.updates_insequent.discard( request )
@@ -272,7 +271,8 @@ def configure_message_interface( canister_gui, dto ):
 #                    component = canister,
 #                    silent_extraction_failure = True )
 #            # TODO: No debug prints if model mismatch.
-#            except Exception as exc: ic( __.exception_to_str( exc ) )
+#            except Exception: __.acquire_scribe( __name__ ).exception(
+#                "Could not extract invocation requests." )
 #            else: canister_gui.button_invoke.visible = bool( irequests )
         case __.MessageRole.Document:
             canister_gui.button_delete.visible = True
