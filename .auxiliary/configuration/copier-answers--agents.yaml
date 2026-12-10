@@ -1,5 +1,5 @@
 # Changes here will be overwritten by Copier
-_commit: v1.0a19
+_commit: v1.0a21-4-gc1c55e4
 _src_path: gh:emcd/agents-common
 coders:
 - claude
