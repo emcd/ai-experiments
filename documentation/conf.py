@@ -2,4 +2,4 @@
 
 project = 'AI Workbench'
 extensions = [ 'myst_parser' ]
-exclude_patterns = [ 'architecture/**', 'applying-template-updates.md' ]
+exclude_patterns = [ 'architecture/**' ]
