@@ -65,7 +65,7 @@ class Control( __.immut.DataclassObject ):
 @__.ctxl.asynccontextmanager
 async def _execute_server_thread(
     components: __.types.SimpleNamespace, control: Control
-) -> __.cabc.AsyncGenerator:
+) -> __.cabc.AsyncGenerator[ __.typx.Any, None ]:
     scribe = __.acquire_scribe( __package__ )
     from asyncio import get_running_loop, sleep
     loop = get_running_loop( )

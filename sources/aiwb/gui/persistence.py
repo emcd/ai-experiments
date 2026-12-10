@@ -387,5 +387,6 @@ def _standardize_invocation_requests_v0( canister_state ):
     except Exception: return content, { }
     descriptors = upgrade_invocation_data( payload )
     # Envelope payloads are mappings; descriptor lists are sequences.
-    extra: dict = dict( payload ) if isinstance( payload, Mapping ) else { }
+    extra: dict[ str, __.typx.Any ] = (
+        dict( payload ) if isinstance( payload, Mapping ) else { } )
     return dumps( descriptors ), extra

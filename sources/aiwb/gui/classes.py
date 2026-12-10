@@ -503,7 +503,7 @@ class AdaptiveTextArea( ReactiveHTML ):
             data.submission_event = true;''',
     }
 
-    _stylesheets: _ClassVar[ list ] = [
+    _stylesheets: _ClassVar[ list[ str ] ] = [
         _bokeh_font_stylesheets, _bokeh_input_stylesheets ]
 
     _template = '''
@@ -547,7 +547,7 @@ class CompactSelector( ReactiveHTML ):
         '-moz-text-align-last': 'center',
     } )
 
-    _stylesheets: _ClassVar[ list ] = [
+    _stylesheets: _ClassVar[ list[ str ] ] = [
         _bokeh_font_stylesheets, _bokeh_input_stylesheets ]
 
     _template = '''
@@ -754,7 +754,7 @@ class MenuObjects( _ListLikeReactiveHTML ):
 
     objects = Children( )
 
-    _stylesheets: _ClassVar[ list ] = [
+    _stylesheets: _ClassVar[ list[ str ] ] = [
         _bokeh_font_stylesheets,
         _bokeh_button_stylesheets,
         _bokeh_menu_stylesheets,

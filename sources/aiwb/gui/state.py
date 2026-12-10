@@ -59,7 +59,7 @@ class Manager( __.immut.DataclassObject ):
     components: __.types.SimpleNamespace
     deduplicator: UpdatesDeduplicator
     server: _server.Accessor
-    transformers: __.accret.Dictionary
+    transformers: __.accret.Dictionary[ str, __.typx.Any ]
 
 
 class Globals( __.ApiServerGlobals ):

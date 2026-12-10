@@ -297,8 +297,9 @@ async def _deduplicate_invocations(  # noqa: PLR0915
         supersession or whole-canister Application dedup deactivation. '''
     history = components.column_conversation_history
     correlation_id_to_index = _result_canister_index_by_id( history )
-    deduplicators: __.accret.Dictionary[ str, list ] = (
-        __.accret.Dictionary( ) )
+    deduplicators: __.accret.Dictionary[
+        str, list[ tuple[ __.typx.Optional[ str ], __.typx.Any ] ]
+    ] = __.accret.Dictionary( )
     invokers = components.auxdata__.invocables.invokers
     deactivations = [ ]
     for i in range( len( history ) - 1, -1, -1 ): # Process in reverse order
