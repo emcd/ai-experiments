@@ -343,7 +343,7 @@ class ModelsIntegrator(
 
     attributes: __.cabc.Mapping[ str, __.typx.Any ]
     behaviors: ModelIntegrationBehaviors
-    regex: __.re.Pattern
+    regex: __.re.Pattern[ str ]
 
     @classmethod
     def from_descriptor(

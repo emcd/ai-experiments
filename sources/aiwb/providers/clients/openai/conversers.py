@@ -168,7 +168,7 @@ class Conversers( __.immut.DataclassObject ):
         self,
         model: Model,
         auxdata: __.CoreGlobals, *,
-        supplements: __.accret.Dictionary,
+        supplements: __.accret.Dictionary[ str, __.typx.Any ],
         canister: __.MessageCanister,
         invocables: __.accret.Namespace,
         ignore_invalid_canister: bool = False,

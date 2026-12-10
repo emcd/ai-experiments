@@ -122,7 +122,7 @@ async def cache_acquire_model_names(
 
 def invocation_requests_from_canister(
     auxdata: __.CoreGlobals,
-    supplements: __.accret.Dictionary,
+    supplements: __.accret.Dictionary[ str, __.typx.Any ],
     canister: __.MessageCanister,
     invocables: object,
     ignore_invalid_canister: bool = False,
