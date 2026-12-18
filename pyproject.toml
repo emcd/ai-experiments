@@ -124,6 +124,7 @@ description = ''' Development environment. '''
 builder = true
 dependencies = [
   'coverage[toml]',
+  'docutils',
   'myst-parser',
   'pre-commit',
   'pyright',
@@ -145,8 +146,10 @@ dependencies = [
 docsgen = [
   'sphinx-build -W -b html -d .auxiliary/caches/sphinx documentation .auxiliary/artifacts/sphinx-html',
 ]
+fragments = 'python .auxiliary/scripts/validate-fragments.py'
 linters = [
   'ruff check --quiet sources documentation tests',
+  'fragments',
   # TODO: Pyright
 ]
 packagers = [
@@ -204,6 +207,28 @@ testpaths = [ 'tests' ]
 python_files = [ '*.py' ]
 python_functions = [ 'test_[0-9][0-9][0-9]_*' ]
 cache_dir = '.auxiliary/caches/pytest'
+
+[tool.towncrier]
+directory = '.auxiliary/data/towncrier'
+filename = 'documentation/changelog.rst'
+package = 'aiwb'
+package_dir = 'sources'
+[[tool.towncrier.type]]
+directory = 'enhance'
+name = 'Enhancements'
+showcontent = true
+[[tool.towncrier.type]]
+directory = 'notify'
+name = 'Notices'
+showcontent = true
+[[tool.towncrier.type]]
+directory = 'remove'
+name = 'Removals'
+showcontent = true
+[[tool.towncrier.type]]
+directory = 'repair'
+name = 'Repairs'
+showcontent = true
 
 [tool.ruff]
 cache-dir = '.auxiliary/caches/ruff'
