@@ -116,24 +116,6 @@ async def write_file(
     return await _write_as_string( accessor, context, arguments_ )
 
 
-async def _read_as_bytes(
-    accessor: __.FileAccessor, context: __.Context, arguments: __.Arguments
-) -> __.cabc.Mapping[ str, __.typx.Any ]:
-    try: result = await accessor.acquire_content_result( )
-    except Exception as exc:
-        # TODO? Generate apprisal notification.
-        return { 'error': str( exc ) }
-    from base64 import b64encode
-    data = b64encode( result.content ).decode( 'ascii' )
-    mimetype = result.inode.mimetype
-    data_url = f"data:{mimetype};base64,{data}"
-    return {
-        'location': str( accessor ),
-        'mimetype': mimetype,
-        'data_url': data_url,
-    }
-
-
 async def _read_as_string(
     accessor: __.FileAccessor, context: __.Context, arguments: __.Arguments
 ) -> __.cabc.Mapping[ str, __.typx.Any ]:

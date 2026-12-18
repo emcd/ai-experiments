@@ -243,7 +243,7 @@ async def _read_chunks_naively( context, path ):
     tokens_total = 0
     hint = 'first chunk'
     with path.open( ) as file:
-        for line_number, line in enumerate( file, start = 1 ):
+        for line in file:
             tokens_count = await _count_tokens( context, line )
             if tokens_max < tokens_total + tokens_count:
                 __.trace(
