@@ -24,6 +24,10 @@
 from . import __
 
 
+if __.typx.TYPE_CHECKING:
+    from . import conversers as _conversers
+
+
 # We do not want to import 'openai' package on module initialization,
 # as it is not guaranteed to be available then.
 _AsyncOpenAI: __.typx.TypeAlias = __.typx.Any
@@ -59,7 +63,7 @@ class ProviderVariants( __.enum.Enum ):
             auxdata = auxdata, provider = provider, descriptor = descriptor )
 
 
-class Client( __.Client ):
+class Client( __.Client[ _AsyncOpenAI, ProviderVariants ] ):
 
     def produce_model(
         self,
@@ -75,7 +79,7 @@ class Client( __.Client ):
         raise NotImplementedError( f"Unsupported genus {genus.value!r}." )
 
     @property
-    def conversers( self ) -> __.ConverserOperations:
+    def conversers( self ) -> '__.ConverserOperations[ _conversers.Model ]':
         from . import conversers
         return conversers.Conversers( )
 
